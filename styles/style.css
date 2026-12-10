@@ -13,11 +13,12 @@
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
-  font-family: var(--font-main);
+  font-family: var(--font-main, Arial, sans-serif);
   font-variation-settings: 'wght' var(--weight-text);
   font-size: 18px;
   line-height: 21px;
   color: var(--main-color);
+  background-color: var(--page-background-color, #e7e7e7);
   background-image: var(--page-background);
   background-size: cover;
   background-attachment: fixed;
@@ -37,7 +38,7 @@
   flex-direction: column;
   align-items: center;
   margin-block-start: 100px;
-  padding: var(--header-padding-top) 16px 27px;
+  padding: calc(var(--header-padding-top) - 2px) 16px 25px;
   border: 2px solid var(--main-color);
   background-color: var(--background-color);
   font-family: var(--font-accent);
@@ -61,6 +62,7 @@
   flex-direction: column;
   gap: 14px;
   margin-block-start: var(--header-gap);
+  margin-inline-start: 18px;
   font-size: 14px;
   line-height: 1;
 }
@@ -79,7 +81,7 @@
 /* карточки */
 
 .main {
-  margin-block-start: 100px;
+  margin-block-start: 98px;
 }
 
 .cards {
@@ -94,7 +96,7 @@
 }
 
 .card__title {
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-block-end: 2px solid var(--main-color);
   font-size: 18px;
   font-weight: 700;
@@ -118,7 +120,7 @@
 .card__label {
   position: absolute;
   inset-block-start: 25px;
-  inset-inline-end: 27px;
+  inset-inline-end: 25px;
   font-family: var(--font-accent);
   font-size: 14px;
   line-height: 1;
@@ -134,7 +136,14 @@
 @supports (-webkit-text-stroke: 1px #fff) {
   .card__label {
     text-shadow: none;
-    -webkit-text-stroke: 1px var(--label-stroke-color);
+    -webkit-text-stroke: 1px var(--label-stroke-color, #fff);
+  }
+}
+
+@supports (text-stroke: 1px #fff) {
+  .card__label {
+    text-shadow: none;
+    text-stroke: 1px var(--label-stroke-color, #fff);
   }
 }
 
@@ -228,16 +237,17 @@
   scale: 1 1;
 }
 
-.button:focus {
+.button:focus,
+.button:focus-visible {
   outline: none;
-  box-shadow: 2px 2px 0 var(--accent-color);
+  box-shadow: 2px 2px 0 var(--accent-color, #000);
 }
 
 .button__text,
 .button__icon {
   position: relative;
   z-index: 1;
-  color: var(--button-text-color);
+  color: var(--button-text-color, #fff);
   mix-blend-mode: difference;
 }
 
@@ -268,7 +278,7 @@
 }
 
 .card__icon-button:focus-visible {
-  border-color: var(--accent-color);
+  border-color: var(--accent-color, #000);
 }
 
 /* футер */
@@ -280,7 +290,7 @@
 }
 
 .footer__button {
-  padding: 15px 20px;
+  padding: 15px 18px;
 }
 
 /* диалог */
@@ -331,10 +341,6 @@
 /* адаптив */
 
 @media (width <= 375px) {
-  .card__title {
-    padding-block: 4px;
-  }
-
   .footer__button {
     flex-direction: column;
     inline-size: 306px;

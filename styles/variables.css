@@ -17,6 +17,7 @@
   --animation-fill-color: #f00;
 
   /* фон страницы */
+  --page-background-color: #e7e7e7;
   --page-background: repeating-linear-gradient(
       to right,
       #d3d3d3 0 2px,
